@@ -23,6 +23,8 @@ const state = {
   login: { step: "email", email: "", error: "", hint: "", busy: false },
   docsTab: "",
   docsCat: "",
+  biensStatut: "", // filtre de la liste des logements ("" = tous)
+  biensTri: "ajout-desc",
 };
 let route = { clientId: "", page: "", id: "", sub: "" };
 const seenSent = new Set();
@@ -1211,10 +1213,53 @@ function bienCard(b) {
           lastNego && h("span", {}, h("em", {}, lastNego.par === "vendeur" ? "Contre-prop. vendeur" : "Offre"), h("strong", {}, eur(lastNego.montant), nego(b.prix, lastNego.montant) && h("small", { class: "nego-pct" }, " " + nego(b.prix, lastNego.montant).pct))),
           b.prixAccepte != null && h("span", {}, h("em", {}, "Accepté"), h("strong", {}, eur(b.prixAccepte), nego(b.prix, b.prixAccepte) && h("small", { class: "nego-pct" }, " " + nego(b.prix, b.prixAccepte).pct))),
         ),
-        h("p", { class: "bien-foot" }, b.dateVisite ? "Visité le " + fmtDay(b.dateVisite) : "Ajouté " + rel(b.createdAt)),
+        h("p", { class: "bien-foot" }, bienDates(b)),
       ),
     ),
   );
+}
+
+/** « Ajouté le 20 novembre · Visite prévue le 25 novembre » : les deux dates, pour que l'ordre de la liste se lise. */
+function bienDates(b) {
+  const visite = !b.dateVisite ? "" : (b.dateVisite > today() ? "Visite prévue le " : "Visité le ") + fmtDay(b.dateVisite);
+  return [b.createdAt && "Ajouté le " + fmtDay(dayStr(new Date(b.createdAt))), visite].filter(Boolean).join(" · ");
+}
+
+const BIEN_TRIS = {
+  "ajout-desc": "Ajout : plus récents d'abord",
+  "ajout-asc": "Ajout : plus anciens d'abord",
+  "visite-desc": "Visite : plus récentes d'abord",
+  "visite-asc": "Visite : plus anciennes d'abord",
+};
+
+/** Statuts d'un logement pour le filtre : où en est l'analyse, puis où en est l'offre. */
+function bienStatuts(b) {
+  const out = [b.verdict ? "avis:" + b.verdict.avis : "attente"];
+  if (isAdmin() && b.verdictDraft && !b.verdict) out.push("brouillon");
+  if (b.suivi) out.push("suivi:" + b.suivi);
+  return out;
+}
+
+const statutFiltres = () => [
+  ["attente", "En attente d'analyse"],
+  isAdmin() && ["brouillon", "Brouillon prêt"],
+  ...Object.entries(AVIS).map(([k, v]) => ["avis:" + k, v.label]),
+  ...Object.entries(SUIVIS).filter(([k]) => k).map(([k, label]) => ["suivi:" + k, label]),
+].filter(Boolean);
+
+/** Tri par date d'ajout ou de visite ; sans date de visite, le logement passe en fin de liste. */
+function trierBiens(list, tri) {
+  const [cle, sens] = tri.split("-");
+  const dir = sens === "asc" ? 1 : -1;
+  const cmp = (x, y) => (x < y ? -dir : x > y ? dir : 0);
+  return [...list].sort((a, b) => {
+    if (cle === "visite") {
+      const va = a.dateVisite || "", vb = b.dateVisite || "";
+      if (!va !== !vb) return va ? -1 : 1;
+      if (va !== vb) return cmp(va, vb);
+    }
+    return cmp(String(a.createdAt || ""), String(b.createdAt || ""));
+  });
 }
 
 const OFFRES = ["offre", "offre-acceptee", "compromis", "acte", "abandonne"]; // suivis où une offre a été faite
@@ -1322,11 +1367,21 @@ function suiviCard(b) {
 
 function viewBiens() {
   const c = state.client, s = stats(c);
+  const compte = (k) => c.biens.filter((b) => bienStatuts(b).includes(k)).length;
+  const filtres = statutFiltres().filter(([k]) => compte(k) > 0);
+  const statut = filtres.some(([k]) => k === state.biensStatut) ? state.biensStatut : "";
+  const tri = BIEN_TRIS[state.biensTri] ? state.biensTri : "ajout-desc";
+  const list = trierBiens(statut ? c.biens.filter((b) => bienStatuts(b).includes(statut)) : c.biens, tri);
+  const chip = (k, label, n) => h("button", { class: "chip" + (statut === k ? " active" : ""), type: "button", "aria-pressed": String(statut === k), onclick: () => { state.biensStatut = k; render(); } }, label, h("span", { class: "chip-n" }, n));
+  const outils = h("div", { class: "biens-tools" },
+    h("div", { class: "chips", role: "group", "aria-label": "Filtrer par statut" }, chip("", "Tous", c.biens.length), filtres.map(([k, label]) => chip(k, label, compte(k)))),
+    h("label", { class: "biens-tri" }, h("span", {}, "Trier"), select("tri", tri, BIEN_TRIS, { onchange: (e) => { state.biensTri = e.target.value; render(); } })),
+  );
   return [
     pageHead({ eyebrow: "Logements visités", title: T("Tes logements visités", "Logements visités"), lead: T("Après une visite, ajoute le logement avec ses chiffres et ses photos : Mattéo te rend un verdict chiffré sous 48 h.", `${plural(c.biens.filter((b) => b.statut !== "analyse").length, "logement attend", "logements attendent")} ton analyse.`), actions: h("a", { class: "btn btn--gold btn--sm", href: href("/logements/nouveau") }, icon("plus"), "Ajouter un logement") }),
     h("p", { class: "quota" }, icon("target"), h("span", {}, h("strong", {}, `${s.analyses} / ${s.analysesTotal}`), " analyses demandées cette semaine", s.analyses >= s.analysesTotal && s.analysesTotal > 0 ? " · le quota de la semaine est atteint, la suite passera en priorité lundi." : ".")),
     c.biens.length
-      ? h("ul", { class: "biens" }, c.biens.map(bienCard))
+      ? [outils, h("ul", { class: "biens" }, list.map(bienCard))]
       : card({}, empty("building", T("Aucun logement pour l'instant", "Aucun logement ajouté"), T("Dès ta première visite, ajoute le bien ici, même avec des chiffres approximatifs. Tu verras tout de suite une première estimation de rentabilité.", "Le client ajoute ici chaque logement visité."), !isAdmin() && h("a", { class: "btn btn--dark btn--sm", href: href("/logements/nouveau") }, icon("plus"), "Ajouter mon premier logement"))),
   ];
 }

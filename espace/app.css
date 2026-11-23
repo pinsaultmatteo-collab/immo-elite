@@ -432,6 +432,12 @@ dialog { color: var(--ink); }
 .bien-figures em { font-style: normal; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .bien-figures strong { font-family: var(--font-display); font-size: 1.1rem; }
 .bien-foot { font-size: 0.8rem; color: var(--muted); }
+.biens-tools { display: grid; gap: 12px; }
+.biens-tools .chips { flex-wrap: wrap; overflow: visible; }
+.chip-n { margin-left: 6px; font-size: 0.76rem; opacity: 0.65; }
+.biens-tri { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+.biens-tri .input { width: auto; min-width: 0; min-height: 40px; padding-top: 7px; padding-bottom: 7px; font-size: 0.88rem; }
+@media (min-width: 900px) { .biens-tools { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
 
 .facts { display: flex; flex-wrap: wrap; gap: 6px; }
 .facts li { padding: 5px 12px; border-radius: 999px; background: var(--sand); font-size: 0.82rem; font-weight: 600; }
