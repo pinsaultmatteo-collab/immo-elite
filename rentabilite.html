@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Un calcul reçu par lien (#c=…) est lu puis retiré de l'adresse avant tout le reste :
+       les chiffres ne partent ni chez Meta ni chez Google. -->
+  <script>document.documentElement.classList.add("js");(function(){try{var h=location.hash;if(h.indexOf("#c=")===0){window.__IE_CALC=h.slice(3);history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculateur de rentabilité — IMMO Élite</title>
+  <meta name="description" content="Calcule la rentabilité d'un bien immobilier en quelques minutes : coût total, crédit, loyers, charges, impôts, cashflow. Chaque calcul est expliqué.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1A1714">
+  <link rel="icon" type="image/png" href="assets/img/icon-128.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-128.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Calculateur de rentabilité — IMMO Élite">
+  <meta property="og:description" content="Ce bien est-il rentable ? Entre les chiffres de l'annonce : coût total, crédit, loyers, charges, impôts. Chaque calcul est expliqué.">
+  <meta property="og:image" content="https://club.immoelite-formation.fr/assets/img/og-cover.png">
+  <meta property="og:url" content="https://club.immoelite-formation.fr/rentabilite">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026110806">
+  <link rel="stylesheet" href="assets/css/rentabilite.css?v=2026113001">
+</head>
+<body class="rc-body">
+
+<!-- ========================= HAUT DE PAGE ========================= -->
+<div class="rc-top dark">
+  <svg class="rc-art" viewBox="0 0 400 300" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="32" y="122" width="92" height="148"/>
+    <rect x="48" y="140" width="20" height="20"/><rect x="84" y="140" width="20" height="20"/>
+    <rect x="48" y="172" width="20" height="20"/><rect x="84" y="172" width="20" height="20" class="lit"/>
+    <rect x="48" y="204" width="20" height="20"/><rect x="84" y="204" width="20" height="20"/>
+    <rect x="48" y="236" width="20" height="20" class="lit"/><rect x="84" y="236" width="20" height="20"/>
+    <polyline points="140,112 200,52 260,112"/>
+    <rect x="150" y="112" width="100" height="158"/>
+    <rect x="162" y="128" width="18" height="18"/><rect x="191" y="128" width="18" height="18"/><rect x="220" y="128" width="18" height="18"/>
+    <rect x="162" y="158" width="18" height="18"/><rect x="191" y="158" width="18" height="18" class="lit"/><rect x="220" y="158" width="18" height="18"/>
+    <rect x="162" y="188" width="18" height="18"/><rect x="191" y="188" width="18" height="18"/><rect x="220" y="188" width="18" height="18"/>
+    <rect x="162" y="218" width="18" height="18" class="lit"/><rect x="220" y="218" width="18" height="18"/>
+    <rect x="190" y="240" width="20" height="30"/>
+    <rect x="278" y="152" width="92" height="118"/>
+    <rect x="294" y="168" width="20" height="20"/><rect x="330" y="168" width="20" height="20"/>
+    <rect x="294" y="200" width="20" height="20" class="lit"/><rect x="330" y="200" width="20" height="20"/>
+    <rect x="294" y="232" width="20" height="20"/><rect x="330" y="232" width="20" height="20"/>
+    <line x1="12" y1="270" x2="388" y2="270"/>
+  </svg>
+  <div class="container">
+    <div class="rc-nav">
+      <a href="/" class="logo" aria-label="IMMO Élite, voir le club">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 28L32 10l24 18" stroke="#C9A458" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 30h6v22h-6zM32 30h14v5h-9v3.5h8v5h-8V47h9v5H32z" fill="#C9A458"/><path d="M39 22l4-5h5l-5 5z" fill="#C9A458"/></svg>
+        <span>IMMO <span class="logo-elite">Élite</span></span>
+      </a>
+      <a href="/" class="rc-nav-link" data-club>Découvrir le club</a>
+    </div>
+    <header class="rc-hero">
+      <p class="eyebrow rc-rise">Calculateur de rentabilité</p>
+      <h1 class="rc-rise" data-d="1">Ce bien est&#8209;il rentable&nbsp;? <span class="accent">Fais le calcul.</span></h1>
+      <p class="lead rc-rise" data-d="2">C'est la trame du prévisionnel que je fais pour mes propres projets. Tu entres les chiffres de l'annonce, le calcul se fait tout seul, et chaque ligne est expliquée.</p>
+      <ul class="rc-chips rc-rise" data-d="3">
+        <li>6 étapes</li>
+        <li>Chaque calcul expliqué</li>
+        <li>Tes chiffres restent sur ton appareil</li>
+      </ul>
+      <div class="rc-author rc-rise" data-d="4">
+        <img src="https://d1yei2z3i6k35z.cloudfront.net/10740846/6776af1eb6d01_IMG_2580copie.jpg" alt="" width="44" height="44">
+        <p><strong>Mattéo Pinsault</strong><span>Investisseur à Toulouse · 18 lots, 11 prêts</span></p>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main class="rc-main" id="calcul">
+  <div class="container">
+    <noscript><p class="rc-notice">Ce calculateur a besoin de JavaScript pour fonctionner. Active-le dans ton navigateur puis recharge la page.</p></noscript>
+
+    <div class="rc-notice" id="rc-notice">
+      <p data-out="notice">Les chiffres déjà remplis sont un exemple fictif. Remplace-les par ceux de ton annonce.</p>
+      <div class="rc-notice-actions">
+        <button type="button" data-action="vider">Tout vider</button>
+        <button type="button" data-action="exemple" hidden>Revenir à l'exemple</button>
+      </div>
+    </div>
+
+    <div class="rc-grid">
+      <form class="rc-steps" id="rc-form" novalidate autocomplete="off">
+
+        <!-- ---------- 1. Le bien ---------- -->
+        <section class="rc-step" id="etape-1" aria-labelledby="t1">
+          <div class="rc-step-head">
+            <span class="rc-num" aria-hidden="true">1</span>
+            <div>
+              <h2 id="t1">Le bien et son prix</h2>
+              <p>Le prix affiché n'est pas le prix payé&nbsp;: tu négocies, puis tu ajoutes les frais de notaire, les travaux et les meubles.</p>
+            </div>
+          </div>
+          <div class="rc-fields">
+            <div class="rc-field rc-field--wide">
+              <label for="rc-nom">Nom du bien <span class="rc-facultatif">facultatif</span></label>
+              <div class="rc-input"><input id="rc-nom" data-k="nom" data-f="txt" type="text" maxlength="60" placeholder="Ex. T2 rue des Lilas"></div>
+            </div>
+            <div class="rc-field">
+              <label for="rc-prixAffiche">Prix affiché</label>
+              <div class="rc-input"><input id="rc-prixAffiche" data-k="prixAffiche" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+              <p class="rc-hint">Le prix de l'annonce, frais d'agence inclus.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-prixNegocie">Prix négocié</label>
+              <div class="rc-input"><input id="rc-prixNegocie" data-k="prixNegocie" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+              <p class="rc-hint" data-out="hintNego">Le prix que tu penses obtenir.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-surface">Surface</label>
+              <div class="rc-input"><input id="rc-surface" data-k="surface" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">m²</span></div>
+              <p class="rc-hint" data-out="hintSurface">La surface habitable de l'annonce.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-notairePct">Frais de notaire</label>
+              <div class="rc-input"><input id="rc-notairePct" data-k="notairePct" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">% du prix</span></div>
+              <div class="rc-quick" role="group" aria-label="Valeurs courantes">
+                <button type="button" data-set="notairePct" data-val="8">Ancien&nbsp;: 8&nbsp;%</button>
+                <button type="button" data-set="notairePct" data-val="2.5">Neuf&nbsp;: 2,5&nbsp;%</button>
+              </div>
+              <p class="rc-hint" data-out="hintNotaire"></p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-travaux">Travaux</label>
+              <div class="rc-input"><input id="rc-travaux" data-k="travaux" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+              <p class="rc-hint" data-out="hintTravaux">Demande des devis. Sans devis, garde une marge de sécurité.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-meubles">Meubles et équipement</label>
+              <div class="rc-input"><input id="rc-meubles" data-k="meubles" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+              <p class="rc-hint">Pour louer meublé&nbsp;: lit, canapé, électroménager, vaisselle.</p>
+            </div>
+          </div>
+
+          <details class="rc-more">
+            <summary>Détailler les travaux poste par poste</summary>
+            <div class="rc-more-body">
+              <div class="rc-lines" id="rc-travauxLignes"></div>
+              <button type="button" class="rc-add" data-add="travauxLignes">Ajouter un poste</button>
+              <p class="rc-hint">Dès qu'un poste a un montant, le total remplace le chiffre des travaux ci-dessus.</p>
+            </div>
+          </details>
+          <details class="rc-more">
+            <summary>Frais d'agence en plus du prix</summary>
+            <div class="rc-more-body rc-fields">
+              <div class="rc-field">
+                <label for="rc-agence">Frais d'agence à ta charge</label>
+                <div class="rc-input"><input id="rc-agence" data-k="agence" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+                <p class="rc-hint">Seulement s'ils ne sont pas déjà compris dans le prix.</p>
+              </div>
+            </div>
+          </details>
+          <details class="rc-more">
+            <summary>Comprendre les frais de notaire</summary>
+            <div class="rc-more-body rc-explain">
+              <p>On les appelle «&nbsp;frais de notaire&nbsp;», mais ce sont surtout des taxes que le notaire reverse à l'État. Compte environ 8&nbsp;% du prix dans l'ancien, 2 à 3&nbsp;% dans le neuf. Le notaire te donne le montant exact avant la signature.</p>
+            </div>
+          </details>
+
+          <div class="rc-result">
+            <div class="rc-result-row rc-result-row--main"><span>Coût du bien, tout compris</span><strong data-out="coutBien"></strong></div>
+            <p class="rc-formula" data-out="fCoutBien"></p>
+          </div>
+        </section>
+
+        <!-- ---------- 2. Le financement ---------- -->
+        <section class="rc-step" id="etape-2" aria-labelledby="t2">
+          <div class="rc-step-head">
+            <span class="rc-num" aria-hidden="true">2</span>
+            <div>
+              <h2 id="t2">Le financement</h2>
+              <p>La banque finance le projet, tu apportes le reste. Plus le crédit est long, plus la mensualité est basse, et plus il coûte cher au total.</p>
+            </div>
+          </div>
+          <div class="rc-fields">
+            <div class="rc-field">
+              <label for="rc-apport">Apport personnel</label>
+              <div class="rc-input"><input id="rc-apport" data-k="apport" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+              <p class="rc-hint">Ce que tu sors de ta poche. Les banques demandent souvent au moins les frais de notaire.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-fraisBanque">Frais de banque</label>
+              <div class="rc-input"><input id="rc-fraisBanque" data-k="fraisBanque" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+              <p class="rc-hint">Frais de dossier, garantie, courtier. Sans offre de prêt, compte environ 2&nbsp;% du montant emprunté.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-duree">Durée du crédit</label>
+              <div class="rc-input"><input id="rc-duree" data-k="duree" data-f="num" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">ans</span></div>
+              <p class="rc-hint">20 ou 25 ans le plus souvent.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-taux">Taux du crédit</label>
+              <div class="rc-input"><input id="rc-taux" data-k="taux" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">% par an</span></div>
+              <p class="rc-hint">Hors assurance. Fin 2026, les banques prêtent autour de 3,5&nbsp;%.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-assurance">Assurance emprunteur</label>
+              <div class="rc-input"><input id="rc-assurance" data-k="assurance" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">% par an</span></div>
+              <p class="rc-hint">En pourcentage du montant emprunté. Entre 0,10 et 0,40&nbsp;% selon ton âge et ta santé.</p>
+            </div>
+          </div>
+          <details class="rc-more">
+            <summary>Comprendre la mensualité</summary>
+            <div class="rc-more-body rc-explain">
+              <p>La mensualité est la même tous les mois. Au début, elle paie surtout des intérêts. À la fin, elle rembourse surtout le capital.</p>
+              <p>La formule&nbsp;: montant emprunté × taux mensuel ÷ (1 − (1 + taux mensuel)<sup>−nombre de mois</sup>). On y ajoute l'assurance, calculée sur le montant emprunté.</p>
+            </div>
+          </details>
+          <div class="rc-result">
+            <div class="rc-result-row"><span>Tu empruntes</span><strong data-out="emprunt"></strong></div>
+            <div class="rc-result-row rc-result-row--main"><span>Mensualité, assurance comprise</span><strong data-out="mensualiteLong"></strong></div>
+            <div class="rc-result-row"><span>Coût total du crédit</span><strong data-out="coutCredit"></strong></div>
+            <p class="rc-formula" data-out="fCredit"></p>
+          </div>
+        </section>
+
+        <!-- ---------- 3. Les loyers ---------- -->
+        <section class="rc-step" id="etape-3" aria-labelledby="t3">
+          <div class="rc-step-head">
+            <span class="rc-num" aria-hidden="true">3</span>
+            <div>
+              <h2 id="t3">Les loyers</h2>
+              <p>Reste prudent&nbsp;: c'est le chiffre qu'on a le plus envie de gonfler. Vérifie les loyers du quartier sur des annonces comparables.</p>
+            </div>
+          </div>
+          <div class="rc-seg" role="radiogroup" aria-label="Type de location">
+            <label><input type="radio" name="mode" value="longue" data-k="mode"><span>Longue durée</span></label>
+            <label><input type="radio" name="mode" value="courte" data-k="mode"><span>Courte durée</span></label>
+          </div>
+
+          <div class="rc-block" data-mode="longue">
+            <div class="rc-seg rc-seg--sm" role="radiogroup" aria-label="Meublé ou nu">
+              <label><input type="radio" name="meuble" value="1" data-k="meuble" data-bool><span>Loué meublé</span></label>
+              <label><input type="radio" name="meuble" value="0" data-k="meuble" data-bool><span>Loué nu</span></label>
+            </div>
+            <p class="rc-label">Loyer mensuel, hors charges</p>
+            <div class="rc-lines" id="rc-lots"></div>
+            <button type="button" class="rc-add" data-add="lots">Ajouter un lot</button>
+            <p class="rc-hint">Un immeuble ou une colocation&nbsp;? Une ligne par logement ou par chambre.</p>
+          </div>
+
+          <div class="rc-block" data-mode="courte" hidden>
+            <div class="rc-fields">
+              <div class="rc-field">
+                <label for="rc-nuit">Prix par nuit</label>
+                <div class="rc-input"><input id="rc-nuit" data-k="nuit" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€</span></div>
+                <p class="rc-hint">Le prix moyen sur l'année, pas celui du mois d'août.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-occupation">Taux d'occupation</label>
+                <div class="rc-input"><input id="rc-occupation" data-k="occupation" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">%</span></div>
+                <p class="rc-hint" data-out="hintOccupation"></p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-sejour">Durée moyenne d'un séjour</label>
+                <div class="rc-input"><input id="rc-sejour" data-k="sejour" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">nuits</span></div>
+                <p class="rc-hint" data-out="hintSejour"></p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-menageFacture">Ménage facturé au voyageur</label>
+                <div class="rc-input"><input id="rc-menageFacture" data-k="menageFacture" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par séjour</span></div>
+              </div>
+              <div class="rc-field">
+                <label for="rc-menageCout">Ce que le ménage te coûte</label>
+                <div class="rc-input"><input id="rc-menageCout" data-k="menageCout" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par séjour</span></div>
+              </div>
+              <div class="rc-field">
+                <label for="rc-commission">Commission de la plateforme</label>
+                <div class="rc-input"><input id="rc-commission" data-k="commission" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">%</span></div>
+                <p class="rc-hint">Airbnb&nbsp;: environ 3&nbsp;% si les frais sont partagés avec le voyageur, environ 15&nbsp;% si tu prends tout à ta charge.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-conciergerie">Conciergerie</label>
+                <div class="rc-input"><input id="rc-conciergerie" data-k="conciergerie" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">%</span></div>
+                <p class="rc-hint">0 si tu gères toi-même. Autour de 20&nbsp;% des nuitées si tu délègues.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-autresLoyers">Autres loyers du même bien</label>
+                <div class="rc-input"><input id="rc-autresLoyers" data-k="autresLoyers" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par mois</span></div>
+                <p class="rc-hint">Par exemple un local ou un lot loué à l'année dans le même immeuble.</p>
+              </div>
+            </div>
+            <div class="rc-warn">
+              <p><strong>Vérifie avant de compter dessus.</strong> La courte durée est très encadrée&nbsp;: selon la commune, il faut une autorisation de changement d'usage, et le règlement de copropriété peut l'interdire.</p>
+              <p>Ma règle&nbsp;: le bien doit déjà tenir debout en longue durée. La courte durée, c'est du bonus.</p>
+              <p>En courte durée, l'eau, l'électricité et internet sont pour toi&nbsp;: ajoute-les à l'étape 4, dans «&nbsp;Plus de charges&nbsp;».</p>
+            </div>
+          </div>
+
+          <div class="rc-result">
+            <div class="rc-result-row rc-result-row--main"><span>Revenus encaissés</span><strong data-out="revenusMois"></strong></div>
+            <p class="rc-formula" data-out="fRevenus"></p>
+          </div>
+        </section>
+
+        <!-- ---------- 4. Les charges ---------- -->
+        <section class="rc-step" id="etape-4" aria-labelledby="t4">
+          <div class="rc-step-head">
+            <span class="rc-num" aria-hidden="true">4</span>
+            <div>
+              <h2 id="t4">Les charges</h2>
+              <p>Ce que le propriétaire paie chaque année, que le bien soit loué ou vide. Les oublier, c'est l'erreur classique du premier achat.</p>
+            </div>
+          </div>
+          <div class="rc-fields">
+            <div class="rc-field">
+              <label for="rc-taxeFonciere">Taxe foncière</label>
+              <div class="rc-input"><input id="rc-taxeFonciere" data-k="taxeFonciere" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par an</span></div>
+              <p class="rc-hint">Demande le dernier avis au vendeur ou à l'agence.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-copro">Charges de copropriété</label>
+              <div class="rc-input"><input id="rc-copro" data-k="copro" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par an</span></div>
+              <p class="rc-hint">La part qui reste pour toi, pas celle que le locataire te rembourse.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-pno">Assurance propriétaire</label>
+              <div class="rc-input"><input id="rc-pno" data-k="pno" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par an</span></div>
+              <p class="rc-hint">L'assurance «&nbsp;propriétaire non occupant&nbsp;» (PNO). Souvent 100 à 200&nbsp;€ par an pour un appartement.</p>
+            </div>
+            <div class="rc-field">
+              <label for="rc-provision">Provision vacance et imprévus</label>
+              <div class="rc-input"><input id="rc-provision" data-k="provision" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">% des loyers</span></div>
+              <p class="rc-hint">Un mois sans locataire, un chauffe-eau qui lâche. Je mets 10&nbsp;% des loyers de côté.</p>
+            </div>
+          </div>
+          <details class="rc-more">
+            <summary>Plus de charges</summary>
+            <div class="rc-more-body rc-fields">
+              <div class="rc-field">
+                <label for="rc-gestion">Gestion locative</label>
+                <div class="rc-input"><input id="rc-gestion" data-k="gestion" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">% des loyers</span></div>
+                <p class="rc-hint">0 si tu gères seul. Souvent 6 à 8&nbsp;% en agence.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-gli">Assurance loyers impayés</label>
+                <div class="rc-input"><input id="rc-gli" data-k="gli" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">% des loyers</span></div>
+                <p class="rc-hint">Souvent autour de 3&nbsp;% des loyers.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-abonnements">Eau, électricité, internet</label>
+                <div class="rc-input"><input id="rc-abonnements" data-k="abonnements" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par mois</span></div>
+                <p class="rc-hint">Si c'est toi qui paies&nbsp;: courte durée, colocation.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-comptable">Comptable</label>
+                <div class="rc-input"><input id="rc-comptable" data-k="comptable" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par an</span></div>
+                <p class="rc-hint">Utile au régime réel ou en société.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-cfe">CFE</label>
+                <div class="rc-input"><input id="rc-cfe" data-k="cfe" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par an</span></div>
+                <p class="rc-hint">La cotisation foncière des entreprises, due en location meublée.</p>
+              </div>
+              <div class="rc-field">
+                <label for="rc-autresCharges">Autres charges</label>
+                <div class="rc-input"><input id="rc-autresCharges" data-k="autresCharges" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par an</span></div>
+              </div>
+            </div>
+          </details>
+          <div class="rc-result">
+            <div class="rc-result-row rc-result-row--main"><span>Charges</span><strong data-out="chargesAn"></strong></div>
+            <p class="rc-formula" data-out="fCharges"></p>
+          </div>
+        </section>
+
+        <!-- ---------- 5. Les impôts ---------- -->
+        <section class="rc-step" id="etape-5" aria-labelledby="t5">
+          <div class="rc-step-head">
+            <span class="rc-num" aria-hidden="true">5</span>
+            <div>
+              <h2 id="t5">Les impôts <span class="rc-facultatif">facultatif</span></h2>
+              <p>L'impôt dépend de ta façon de louer et de tes autres revenus. Choisis un régime pour voir ce qu'il te reste vraiment. C'est une estimation simplifiée, en année normale.</p>
+            </div>
+          </div>
+          <div class="rc-fields">
+            <div class="rc-field">
+              <label for="rc-tmi">Ta tranche d'imposition</label>
+              <div class="rc-input rc-input--select">
+                <select id="rc-tmi" data-k="tmi" data-f="num">
+                  <option value="0">0&nbsp;%</option>
+                  <option value="11">11&nbsp;%</option>
+                  <option value="30">30&nbsp;%</option>
+                  <option value="41">41&nbsp;%</option>
+                  <option value="45">45&nbsp;%</option>
+                </select>
+              </div>
+              <p class="rc-hint">Le taux appliqué à la dernière partie de tes revenus. Il figure sur ton avis d'impôt.</p>
+            </div>
+          </div>
+          <div class="rc-regimes" role="radiogroup" aria-label="Régime d'imposition">
+            <label class="rc-regime" data-regime="aucun">
+              <input type="radio" name="regime" value="aucun" data-k="regime">
+              <span class="rc-regime-title">Je ne compte pas l'impôt pour l'instant</span>
+              <span class="rc-regime-text">Le résultat reste affiché avant impôt.</span>
+            </label>
+            <label class="rc-regime" data-regime="microFoncier">
+              <input type="radio" name="regime" value="microFoncier" data-k="regime">
+              <span class="rc-regime-title">Micro-foncier</span>
+              <span class="rc-regime-text">Location nue. 30&nbsp;% de tes loyers sont retirés d'office, tu es imposé sur le reste. Aucune charge à justifier.</span>
+              <span class="rc-regime-num" data-tax="microFoncier"></span>
+            </label>
+            <label class="rc-regime" data-regime="reelFoncier">
+              <input type="radio" name="regime" value="reelFoncier" data-k="regime">
+              <span class="rc-regime-title">Régime réel</span>
+              <span class="rc-regime-text">Location nue. Tu déduis tes vraies charges et les intérêts du crédit.</span>
+              <span class="rc-regime-num" data-tax="reelFoncier"></span>
+            </label>
+            <label class="rc-regime" data-regime="microBic">
+              <input type="radio" name="regime" value="microBic" data-k="regime">
+              <span class="rc-regime-title">Micro-BIC</span>
+              <span class="rc-regime-text" data-out="texteMicroBic">Location meublée. 50&nbsp;% de tes loyers sont retirés d'office, tu es imposé sur le reste.</span>
+              <span class="rc-regime-num" data-tax="microBic"></span>
+            </label>
+            <label class="rc-regime" data-regime="reelBic">
+              <input type="radio" name="regime" value="reelBic" data-k="regime">
+              <span class="rc-regime-title">LMNP au réel</span>
+              <span class="rc-regime-text">Location meublée. Tu déduis tes charges, les intérêts du crédit et l'amortissement, c'est-à-dire l'usure du bien et des meubles.</span>
+              <span class="rc-regime-num" data-tax="reelBic"></span>
+            </label>
+            <label class="rc-regime" data-regime="is">
+              <input type="radio" name="regime" value="is" data-k="regime">
+              <span class="rc-regime-title">Société à l'impôt sur les sociétés</span>
+              <span class="rc-regime-text">Le bien appartient à une société (SCI, SAS). Elle paie 15&nbsp;% sur son bénéfice jusqu'à 42&nbsp;500&nbsp;€, 25&nbsp;% au-delà. Pour sortir l'argent, tu paies encore un impôt sur les dividendes, non compté ici.</span>
+              <span class="rc-regime-num" data-tax="is"></span>
+            </label>
+          </div>
+          <label class="rc-check" data-mode="courte" hidden>
+            <input type="checkbox" data-k="classe">
+            <span><strong>Mon logement est un meublé de tourisme classé</strong>Le classement fait passer l'abattement du micro-BIC de 30 à 50&nbsp;%.</span>
+          </label>
+          <p class="rc-warn rc-warn--line" data-show="cotisations" hidden>Au-delà de 23&nbsp;000&nbsp;€ de recettes par an en courte durée, des cotisations sociales s'ajoutent. Elles ne sont pas comptées ici.</p>
+          <details class="rc-more">
+            <summary>Régler l'amortissement</summary>
+            <div class="rc-more-body">
+              <div class="rc-explain"><p>Au réel et en société, on considère que le bien s'use&nbsp;: chaque année, une part de sa valeur se déduit des loyers. Le terrain, lui, ne s'use pas.</p></div>
+              <div class="rc-fields">
+                <div class="rc-field">
+                  <label for="rc-terrainPct">Part du terrain</label>
+                  <div class="rc-input"><input id="rc-terrainPct" data-k="terrainPct" data-f="num" type="text" inputmode="decimal" placeholder="0"><span class="rc-unit">% du prix</span></div>
+                </div>
+                <div class="rc-field">
+                  <label for="rc-dureeBati">Le bâti s'amortit sur</label>
+                  <div class="rc-input"><input id="rc-dureeBati" data-k="dureeBati" data-f="num" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">ans</span></div>
+                </div>
+                <div class="rc-field">
+                  <label for="rc-dureeTravaux">Les travaux sur</label>
+                  <div class="rc-input"><input id="rc-dureeTravaux" data-k="dureeTravaux" data-f="num" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">ans</span></div>
+                </div>
+                <div class="rc-field">
+                  <label for="rc-dureeMeubles">Les meubles sur</label>
+                  <div class="rc-input"><input id="rc-dureeMeubles" data-k="dureeMeubles" data-f="num" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">ans</span></div>
+                </div>
+              </div>
+              <p class="rc-hint" data-out="fAmort"></p>
+            </div>
+          </details>
+          <details class="rc-more">
+            <summary>Comprendre ce que ce calcul ne compte pas</summary>
+            <div class="rc-more-body rc-explain">
+              <p>L'impôt est estimé pour une année normale&nbsp;: ta tranche d'imposition, plus les prélèvements sociaux (17,2&nbsp;% en location nue, 18,6&nbsp;% en meublé), selon les règles de 2026.</p>
+              <p>Il ne compte pas les déductions de la première année (frais de notaire, gros travaux), qui font souvent baisser l'impôt au début, ni l'impôt sur la plus-value le jour de la revente. Avant d'acheter, fais valider le régime par un comptable.</p>
+            </div>
+          </details>
+          <div class="rc-result">
+            <div class="rc-result-row rc-result-row--main"><span>Impôt estimé</span><strong data-out="impotAn"></strong></div>
+            <p class="rc-formula" data-out="fImpot"></p>
+          </div>
+        </section>
+
+        <!-- ---------- 6. La valeur ---------- -->
+        <section class="rc-step" id="etape-6" aria-labelledby="t6">
+          <div class="rc-step-head">
+            <span class="rc-num" aria-hidden="true">6</span>
+            <div>
+              <h2 id="t6">La valeur après travaux <span class="rc-facultatif">facultatif</span></h2>
+              <p>On gagne aussi à l'achat&nbsp;: un bien acheté sous le prix du marché, puis rénové, peut valoir plus que ce qu'il t'a coûté.</p>
+            </div>
+          </div>
+          <div class="rc-fields">
+            <div class="rc-field">
+              <label for="rc-prixM2Revente">Prix du marché au m²</label>
+              <div class="rc-input"><input id="rc-prixM2Revente" data-k="prixM2Revente" data-f="eur" type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ le m²</span></div>
+              <p class="rc-hint">Le prix de vente de biens rénovés comparables dans le quartier. Regarde les ventes signées, pas les annonces&nbsp;: elles sont publiques, cherche «&nbsp;DVF&nbsp;» en ligne.</p>
+            </div>
+          </div>
+          <div class="rc-result">
+            <div class="rc-result-row"><span>Ton prix de revient</span><strong data-out="revientM2"></strong></div>
+            <div class="rc-result-row"><span>Valeur estimée du bien</span><strong data-out="valeur"></strong></div>
+            <div class="rc-result-row rc-result-row--main"><span>Écart avec ton coût total</span><strong data-out="marge"></strong></div>
+            <p class="rc-formula" data-out="fMarge"></p>
+          </div>
+        </section>
+      </form>
+
+      <!-- ---------- Résultat ---------- -->
+      <aside class="rc-aside" id="resultat" aria-label="Résultat du calcul">
+        <div class="rc-summary">
+          <p class="rc-sum-title" data-out="titre">Ton résultat</p>
+          <p class="rc-sum-label">Cashflow mensuel <span class="rc-tag" data-out="tagImpot">avant impôt</span></p>
+          <p class="rc-big" id="rc-cash">0&nbsp;€</p>
+          <p class="rc-verdict" data-out="verdict"></p>
+          <ul class="rc-kpis">
+            <li><span>Rentabilité brute</span><strong data-out="brute"></strong></li>
+            <li><span>Rentabilité nette</span><strong data-out="nette"></strong></li>
+            <li><span>Mensualité</span><strong data-out="mensualite"></strong></li>
+          </ul>
+          <p class="rc-flow-title">Chaque mois</p>
+          <ul class="rc-flow">
+            <li><span>Revenus encaissés</span><strong data-out="mRevenus"></strong></li>
+            <li><span>Charges</span><strong data-out="mCharges"></strong></li>
+            <li><span>Crédit et assurance</span><strong data-out="mCredit"></strong></li>
+            <li data-show="impot" hidden><span>Impôt estimé</span><strong data-out="mImpot"></strong></li>
+            <li class="is-total"><span>Cashflow</span><strong data-out="mCash"></strong></li>
+          </ul>
+          <div class="rc-actions">
+            <button type="button" class="btn btn--gold btn--block" data-action="partager">Copier le lien de ce calcul</button>
+            <button type="button" class="btn btn--ghost btn--block" data-action="imprimer">Imprimer ou enregistrer en PDF</button>
+          </div>
+          <p class="rc-sum-note">Estimation à partir de tes chiffres. Ni une promesse, ni un conseil personnalisé.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ========================= COMPRENDRE ========================= -->
+  <section class="rc-section" id="comprendre">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Lire le résultat</p>
+        <h2>Six chiffres, <span class="accent">et d'où ils viennent.</span></h2>
+        <p class="lead">Chaque formule est écrite avec tes propres chiffres. Si un résultat t'étonne, tu vois tout de suite quelle ligne le fait bouger.</p>
+      </div>
+      <div class="rc-cards reveal">
+        <article class="rc-card">
+          <p class="rc-card-label">Coût total du projet</p>
+          <p class="rc-card-value" data-out="coutTotal"></p>
+          <p class="rc-card-formula" data-out="fCoutTotal"></p>
+          <p class="rc-card-text">Tout ce qu'il faut financer, pas seulement le prix du bien. C'est sur ce montant que se calcule la rentabilité.</p>
+        </article>
+        <article class="rc-card">
+          <p class="rc-card-label">Rentabilité brute</p>
+          <p class="rc-card-value" data-out="brute"></p>
+          <p class="rc-card-formula" data-out="fBrute"></p>
+          <p class="rc-card-text">Le chiffre des annonces. Il sert à comparer deux biens en dix secondes, rien de plus&nbsp;: il ignore les charges, le crédit et l'impôt.</p>
+        </article>
+        <article class="rc-card">
+          <p class="rc-card-label">Rentabilité nette</p>
+          <p class="rc-card-value" data-out="nette"></p>
+          <p class="rc-card-formula" data-out="fNette"></p>
+          <p class="rc-card-text">Plus honnête&nbsp;: on retire ce que le bien te coûte chaque année, loué ou vide.</p>
+        </article>
+        <article class="rc-card">
+          <p class="rc-card-label">Cashflow mensuel</p>
+          <p class="rc-card-value" data-out="mCash"></p>
+          <p class="rc-card-formula" data-out="fCash"></p>
+          <p class="rc-card-text">Ce qu'il reste sur ton compte une fois tout payé. Positif, le bien se paie tout seul. Négatif, tu complètes chaque mois de ta poche.</p>
+        </article>
+        <article class="rc-card">
+          <p class="rc-card-label">Rendement de ton apport</p>
+          <p class="rc-card-value" data-out="rendementApport"></p>
+          <p class="rc-card-formula" data-out="fApport"></p>
+          <p class="rc-card-text">Ce que rapporte chaque euro sorti de ta poche. C'est l'effet de levier&nbsp;: la banque finance, tu gardes la différence.</p>
+        </article>
+        <article class="rc-card">
+          <p class="rc-card-label">Coût du crédit</p>
+          <p class="rc-card-value" data-out="coutCredit"></p>
+          <p class="rc-card-formula" data-out="fCredit"></p>
+          <p class="rc-card-text">Ce que tu paies à la banque et à l'assureur sur toute la durée. C'est le prix à payer pour acheter avec leur argent.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PRIX À VISER ========================= -->
+  <section class="rc-section rc-section--sand" id="prix">
+    <div class="container">
+      <div class="rc-duo">
+        <div class="rc-panel reveal">
+          <p class="eyebrow">Le prix à viser</p>
+          <h2>La rentabilité <span class="accent">se joue à l'achat.</span></h2>
+          <p class="rc-panel-text">Dis quel cashflow tu veux chaque mois. Le calculateur te donne le prix maximum à payer, tout le reste étant égal.</p>
+          <div class="rc-field rc-field--inline">
+            <label for="rc-cible">Cashflow visé</label>
+            <div class="rc-input"><input id="rc-cible" data-k="cible" data-f="eur" data-zero type="text" inputmode="numeric" placeholder="0"><span class="rc-unit">€ par mois</span></div>
+            <p class="rc-hint">0 pour un bien qui se paie tout seul.</p>
+          </div>
+          <div class="rc-target">
+            <p class="rc-target-label">Prix d'achat maximum</p>
+            <p class="rc-target-value" data-out="cible"></p>
+            <p class="rc-target-text" data-out="cibleTexte"></p>
+            <button type="button" class="btn btn--dark" data-action="appliquer" hidden>Appliquer ce prix au calcul</button>
+          </div>
+        </div>
+        <div class="rc-panel reveal" data-delay="1">
+          <p class="eyebrow">Tests de résistance</p>
+          <h2>Et si ça se passe <span class="accent">moins bien&nbsp;?</span></h2>
+          <p class="rc-panel-text">Un bon dossier tient encore debout quand un chiffre bouge. Voici ton cashflow mensuel dans quatre cas.</p>
+          <ul class="rc-stress" id="rc-stress"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= DANS LE TEMPS ========================= -->
+  <section class="rc-section" id="temps">
+    <div class="container">
+      <div class="rc-duo">
+        <div class="rc-panel rc-panel--plain reveal">
+          <p class="eyebrow">Dans le temps</p>
+          <h2>Ce que le crédit <span class="accent">rembourse pour toi.</span></h2>
+          <p class="rc-panel-text">Même avec un cashflow à zéro, chaque mensualité rembourse une part du crédit. C'est du capital qui devient le tien.</p>
+          <div class="rc-range">
+            <label for="rc-horizon" data-out="tAn">Après 10 ans</label>
+            <input id="rc-horizon" data-k="horizon" type="range" min="1" max="25" step="1">
+          </div>
+          <div class="rc-meter" aria-hidden="true"><span id="rc-meter"></span></div>
+          <p class="rc-hint" data-out="tPart"></p>
+          <ul class="rc-time">
+            <li><span>Crédit remboursé</span><strong data-out="tRembourse"></strong></li>
+            <li><span>Reste à rembourser</span><strong data-out="tRestant"></strong></li>
+            <li><span>Cashflow cumulé</span><strong data-out="tCash"></strong></li>
+          </ul>
+          <p class="rc-hint" data-out="tRevente"></p>
+          <p class="rc-hint">Calcul à loyers et charges constants, sans hausse ni baisse des prix.</p>
+        </div>
+        <div class="rc-panel rc-panel--plain reveal" data-delay="1">
+          <p class="eyebrow">Deux scénarios</p>
+          <h2>Longue durée <span class="accent">ou courte durée&nbsp;?</span></h2>
+          <p class="rc-panel-text" data-out="compareTexte"></p>
+          <div class="rc-table-wrap" id="rc-compare" hidden>
+            <table class="rc-table">
+              <thead><tr><th scope="col"><span class="rc-sr">Indicateur</span></th><th scope="col">Longue durée</th><th scope="col">Courte durée</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Revenus par an</th><td data-out="cLRevenus"></td><td data-out="cCRevenus"></td></tr>
+                <tr><th scope="row">Charges par an</th><td data-out="cLCharges"></td><td data-out="cCCharges"></td></tr>
+                <tr><th scope="row">Rentabilité brute</th><td data-out="cLBrute"></td><td data-out="cCBrute"></td></tr>
+                <tr><th scope="row">Rentabilité nette</th><td data-out="cLNette"></td><td data-out="cCNette"></td></tr>
+                <tr class="is-total"><th scope="row">Cashflow par mois, avant impôt</th><td data-out="cLCash"></td><td data-out="cCCash"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= VOCABULAIRE ========================= -->
+  <section class="rc-section rc-section--sand" id="vocabulaire">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Le vocabulaire</p>
+        <h2>Neuf mots, <span class="accent">sans jargon.</span></h2>
+      </div>
+      <div class="rc-glossary reveal">
+        <details><summary>Cashflow</summary><p>Ce qu'il reste sur ton compte chaque mois une fois le crédit, les charges et l'impôt payés. C'est le premier chiffre à regarder.</p></details>
+        <details><summary>Rentabilité brute</summary><p>Les loyers d'une année divisés par le coût total du projet. Pratique pour trier les annonces, trompeuse pour décider.</p></details>
+        <details><summary>Rentabilité nette</summary><p>Le même calcul, après avoir retiré les charges de l'année. Plus proche de la réalité.</p></details>
+        <details><summary>Apport</summary><p>L'argent que tu sors de ta poche au départ. La banque finance le reste.</p></details>
+        <details><summary>Effet de levier</summary><p>Acheter avec l'argent de la banque. Si le loyer couvre la mensualité, c'est le locataire qui rembourse le bien.</p></details>
+        <details><summary>Frais de notaire</summary><p>Surtout des taxes reversées à l'État, plus la rémunération du notaire. Environ 8&nbsp;% du prix dans l'ancien.</p></details>
+        <details><summary>Vacance locative</summary><p>Les semaines où le logement est vide entre deux locataires. Pas de loyer, mais le crédit continue de tomber.</p></details>
+        <details><summary>Amortissement</summary><p>L'usure du bien et des meubles, vue par la comptabilité. Au régime réel ou en société, elle se déduit des loyers et fait baisser l'impôt.</p></details>
+        <details><summary>Tranche d'imposition</summary><p>On dit aussi TMI. C'est le taux appliqué à la dernière partie de tes revenus&nbsp;: 0, 11, 30, 41 ou 45&nbsp;%. Tes loyers s'ajoutent à tes revenus et sont taxés à ce taux.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================= LA SUITE ========================= -->
+<section class="rc-cta dark">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow eyebrow--center">La suite</p>
+      <h2>Le calcul est fait. <span class="accent">Reste la décision.</span></h2>
+      <p class="lead">Un calculateur ne visite pas le bien, ne lit pas le règlement de copropriété et ne négocie pas avec la banque. Deux façons d'avancer avec moi.</p>
+    </div>
+    <nav class="rc-doors reveal" aria-label="Aller plus loin">
+      <a class="rc-door rc-door--club tilt" data-tilt-max="4" href="/" data-club>
+        <span class="rc-door-eyebrow">Communauté privée</span>
+        <span class="rc-door-title">Rejoindre le Club IMMO Élite</span>
+        <span class="rc-door-text">La formation complète de 70 heures, un live avec moi chaque semaine, et un verdict chiffré sur chaque annonce que tu postes.</span>
+        <span class="rc-door-meta">97 €/mois · 12 mois d'engagement</span>
+        <span class="rc-door-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="rc-door rc-door--call tilt" data-tilt-max="4" href="https://calendly.com/immoeliteappel/appel-decouverte-30-min" data-booking rel="noopener">
+        <span class="rc-door-eyebrow">30 minutes · offert</span>
+        <span class="rc-door-title">Réserver mon appel découverte</span>
+        <span class="rc-door-text">On regarde ta situation en visio. Tu repars avec ta capacité d'emprunt chiffrée et les 2 ou 3 choses qui te bloquent. Même si on ne travaille jamais ensemble.</span>
+        <span class="rc-door-meta">Créneau à choisir sur Calendly</span>
+        <span class="rc-door-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<footer class="footer rc-footer">
+  <div class="container">
+    <a href="/" class="logo"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 28L32 10l24 18" stroke="#C9A458" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 30h6v22h-6zM32 30h14v5h-9v3.5h8v5h-8V47h9v5H32z" fill="#C9A458"/><path d="M39 22l4-5h5l-5 5z" fill="#C9A458"/></svg><span>IMMO <span class="logo-elite">Élite</span></span></a>
+    <div class="footer-bottom">
+      <p>Ce calculateur donne une estimation à partir des chiffres que tu saisis. Il ne remplace ni ta banque, ni ton notaire, ni ton comptable. Les règles fiscales sont celles de 2026, simplifiées&nbsp;: elles changent chaque année. Les résultats dépendent de la situation de chacun et aucun résultat n'est garanti.</p>
+      <p>Tes chiffres sont enregistrés uniquement dans ton navigateur. Ils ne sont pas envoyés à IMMO Élite.</p>
+      <p class="rc-legal"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@immoelite-formation.fr">contact@immoelite-formation.fr</a></p>
+      <p>© 2026 IMMO Élite · PMC MARKETING SAS. Tous droits réservés. Ce site n'est pas affilié à Meta Platforms, Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Barre de résultat sur mobile -->
+<div class="rc-bar" id="rc-bar">
+  <a href="#resultat" aria-label="Voir le détail du résultat">
+    <span class="rc-bar-item"><small>Cashflow par mois</small><strong data-out="barCash"></strong></span>
+    <span class="rc-bar-item"><small>Rentabilité brute</small><strong data-out="brute"></strong></span>
+    <span class="rc-bar-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+  </a>
+</div>
+<div class="rc-toast" id="rc-toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/config.js?v=2026110806"></script>
+<script src="assets/js/tracking.js?v=2026113001"></script>
+<script src="assets/js/rentabilite-calc.js?v=2026113001"></script>
+<script src="assets/js/rentabilite.js?v=2026113001"></script>
+</body>
+</html>

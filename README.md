@@ -347,6 +347,40 @@ connexion. En démonstration locale (`npm run espace`), un faux Google remplace 
   avant impôts, hors assurance de prêt). Le verdict de Mattéo fait foi.
 - Pas de suppression définitive d'un espace depuis l'interface (archivage seulement).
 
+## 8. Calculateur de rentabilité (`/rentabilite`)
+
+Page offerte envoyée en message privé aux personnes qui commentent une vidéo Instagram
+(mot-clé « IMMO »). Adresse : `https://club.immoelite-formation.fr/rentabilite`.
+
+- **Non indexée** : balise `noindex, nofollow` dans la page, en-tête `X-Robots-Tag` dans `vercel.json`,
+  et aucun lien depuis les autres pages. Elle n'est accessible qu'à ceux qui ont le lien.
+- **Fichiers** : `rentabilite.html`, `assets/css/rentabilite.css`, `assets/js/rentabilite.js` (interface)
+  et `assets/js/rentabilite-calc.js` (calculs seuls, sans accès à la page).
+- **Origine** : la trame du prévisionnel Excel de Mattéo (coût d'acquisition, financement, longue durée,
+  courte durée, achat/revente, amortissements, imposition), avec en plus le prix à viser, les tests de
+  résistance, la comparaison des régimes fiscaux et le crédit dans le temps.
+- **Différences voulues avec le tableau** : mensualité calculée au mois (et non une annuité divisée par 12),
+  assurance emprunteur comptée, rentabilités rapportées au coût total du projet (et non au montant
+  emprunté), terrain exclu de l'amortissement, seuls les intérêts du crédit déduits pour l'impôt.
+- **Données du visiteur** : enregistrées dans son navigateur uniquement (`localStorage`). Rien n'est envoyé
+  au serveur. Le bouton « Copier le lien de ce calcul » met les chiffres dans le fragment de l'adresse
+  (`#c=…`), lu puis retiré avant le chargement du Pixel et de GA4. Sur cette page, la capture automatique
+  des clics du Pixel est coupée (`assets/js/tracking.js`).
+- **Suivi** : `PageView` comme partout, plus deux événements sans aucun chiffre :
+  `CalculateurUtilise` / `calculateur_utilise` (première saisie) et `CalculateurPartage` /
+  `calculateur_partage` (lien copié). Les deux boutons du bas envoient `ViewContent` et `Lead`
+  avec `source: "rentabilite"`.
+- **Exemple pré-rempli** : fictif (`EXEMPLE` dans `rentabilite.js`). Les réglages par défaut (taux, durée,
+  notaire, provision de 10 %) sont dans `REGLAGES`. Ne pas toucher à `BASE_LIEN` : c'est la référence
+  des liens déjà partagés.
+- **À revoir chaque année** : les règles fiscales en tête de `rentabilite-calc.js` (prélèvements sociaux
+  17,2 % en location nue et 18,6 % en meublé, abattements et plafonds des régimes micro, taux de l'IS),
+  et le taux de crédit cité dans l'aide de l'étape 2.
+
+```bash
+node scripts/test-rentabilite.mjs   # 29 vérifications du moteur de calcul, hors ligne
+```
+
 ## Règles respectées
 
 - Prix et engagement écrits en clair près de chaque bouton de paiement.
